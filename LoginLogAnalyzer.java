@@ -58,6 +58,10 @@ public class LoginLogAnalyzer {
 
             while ((line = reader.readLine()) != null) {
                 lineNumber++;
+                // Accept UTF-8 logs exported with a byte order mark.
+                if (lineNumber == 1 && line.startsWith("\uFEFF")) {
+                    line = line.substring(1);
+                }
                 String trimmedLine = line.trim();
                 if (trimmedLine.isEmpty() || trimmedLine.startsWith("#")) {
                     continue;
